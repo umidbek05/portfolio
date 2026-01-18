@@ -1,17 +1,20 @@
 // components
-import Header from "./components/header/Header";
-import Footer from "./components/footer/Footer";
 
 //pages
-import Home from "./components/pages/home/Home";
+import Home from "./pages/Home";
+import { Route, Routes } from "react-router-dom";
+import NotFound from "./pages/NotFound";
+import { Toaster } from "./components/ui/toaster";
 
 const App = () => {
   return (
-    <div className="App">
-      <Header />
-      <Home />
-      <Footer />
-    </div>
+    <>
+      <Toaster />
+      <Routes>
+        <Route index element={<Home />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 };
 
