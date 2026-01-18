@@ -11,23 +11,41 @@ import {
 import cn from "../lib/utils";
 import { useToast } from "../hooks/use-toast";
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 
 const ContactSection = () => {
   const { toast } = useToast();
   const [isSubmiting, setIsSubmiting] = useState(false);
   const handleSubmit = (e) => {
     e.preventDefault();
-
     setIsSubmiting(true);
 
-    setTimeout(() => {
-      toast({
-        title: "Message sent!",
-        description: "Thank you for message. I'll get back to you soon.",
-      });
-      setIsSubmiting(false);
-    }, 1500);
+    emailjs
+      .sendForm(
+        "service_v0mp4oy",
+        "template_ocfv07q",
+        e.target,
+        "QT2V413keXynGTvEv"
+      )
+      .then(
+        () => {
+          toast({
+            title: "Message sent!",
+            description: "Thank you for message. I'll get back to you soon.",
+          });
+          setIsSubmiting(false);
+          e.target.reset();
+        },
+        (error) => {
+          toast({
+            title: "Error",
+            description: "Something went wrong. Try again.",
+          });
+          setIsSubmiting(false);
+        }
+      );
   };
+
   return (
     <section id="contact" className="py-24 px-4 relative bg-secondary/30">
       <div className="container mx-auto max-w-5xl">
@@ -107,13 +125,10 @@ const ContactSection = () => {
             </div>
           </div>
 
-          <div
-            className="bg-card p-8 rounded-lg shadow-xs"
-            onSubmit={handleSubmit}
-          >
+          <div className="bg-card p-8 rounded-lg shadow-xs">
             <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
 
-            <form className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label className="block text-sm font-medium mb-2">
                   Your Name:{" "}
@@ -173,3 +188,7 @@ const ContactSection = () => {
 };
 
 export default ContactSection;
+
+{
+  /** service_v0mp4oy */
+}
